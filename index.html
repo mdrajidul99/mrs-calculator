@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simple Calculator – Free Online Math Utility | MRS Engineers BD</title>
+    <meta name="description" content="A fast, free, and privacy-first online simple calculator by MRS Engineers BD for instant addition, subtraction, multiplication, and division right in your browser." />
+    <meta name="author" content="MRS Engineers BD" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://mrs-calc.2bd.net/" />
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mrs-calc.2bd.net/" />
+    <meta property="og:site_name" content="MRS Engineers BD" />
+    <meta property="og:title" content="Simple Calculator – Free Online Math Utility | MRS Engineers BD" />
+    <meta property="og:description" content="Fast, free online calculator for addition, subtraction, multiplication, and division by MRS Engineers BD." />
+
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "MRS Simple Calculator",
+      "url": "https://mrs-calc.2bd.net/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All",
+      "description": "Free online simple calculator for basic arithmetic operations by MRS Engineers BD.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "creator": {
+        "@type": "Organization",
+        "name": "MRS Engineers BD",
+        "url": "https://mrs-engineersbd.blogspot.com/"
+      }
+    }
+    </script>
+
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: #0f172a;
+        color: #e2e8f0;
+        line-height: 1.6;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      header {
+        background: #1e293b;
+        border-bottom: 1px solid #334155;
+        padding: 16px 20px;
+        text-align: center;
+      }
+      header h1 {
+        font-size: 1.4rem;
+        color: #38bdf8;
+      }
+      header p {
+        font-size: 0.9rem;
+        color: #94a3b8;
+        margin-top: 4px;
+      }
+      main {
+        flex: 1;
+        max-width: 720px;
+        width: 100%;
+        margin: 28px auto;
+        padding: 0 16px;
+      }
+      .calc-box {
+        background: #1e293b;
+        border: 1px solid #334155;
+        border-radius: 16px;
+        padding: 20px;
+        max-width: 340px;
+        margin: 0 auto 36px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      }
+      .display {
+        width: 100%;
+        background: #0f172a;
+        border: 1px solid #334155;
+        border-radius: 10px;
+        padding: 16px;
+        text-align: right;
+        font-size: 2rem;
+        font-weight: 600;
+        color: #f8fafc;
+        margin-bottom: 16px;
+        overflow-x: auto;
+        min-height: 68px;
+      }
+      .keys {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+      }
+      button {
+        padding: 16px 10px;
+        font-size: 1.15rem;
+        font-weight: 600;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        background: #334155;
+        color: #f8fafc;
+        transition: background 0.15s;
+      }
+      button:hover { background: #475569; }
+      button:active { transform: scale(0.97); }
+      .op { background: #0284c7; }
+      .op:hover { background: #0369a1; }
+      .clear { background: #dc2626; }
+      .clear:hover { background: #b91c1c; }
+      .eq { background: #16a34a; grid-column: span 2; }
+      .eq:hover { background: #15803d; }
+      .zero { grid-column: span 2; }
+      .info-section {
+        background: #1e293b;
+        border: 1px solid #334155;
+        border-radius: 12px;
+        padding: 22px;
+        margin-bottom: 20px;
+      }
+      .info-section h2 {
+        font-size: 1.2rem;
+        color: #38bdf8;
+        margin-bottom: 10px;
+      }
+      .info-section p, .info-section li {
+        font-size: 0.95rem;
+        color: #cbd5e1;
+        margin-bottom: 8px;
+      }
+      .info-section ul { padding-left: 20px; }
+      footer {
+        background: #1e293b;
+        border-top: 1px solid #334155;
+        text-align: center;
+        padding: 18px 16px;
+        font-size: 0.85rem;
+        color: #94a3b8;
+      }
+      footer a { color: #38bdf8; text-decoration: none; margin: 0 8px; }
+      footer a:hover { text-decoration: underline; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Simple Online Calculator</h1>
+      <p>Fast, free, 100% browser-based arithmetic utility by MRS Engineers BD</p>
+    </header>
+
+    <main>
+      <section class="calc-box" aria-label="Calculator">
+        <div class="display" id="display">0</div>
+        <div class="keys">
+          <button class="clear" onclick="clearDisplay()">C</button>
+          <button onclick="backspace()">&#9003;</button>
+          <button class="op" onclick="appendOp('/')">&divide;</button>
+          <button class="op" onclick="appendOp('*')">&times;</button>
+
+          <button onclick="appendNum('7')">7</button>
+          <button onclick="appendNum('8')">8</button>
+          <button onclick="appendNum('9')">9</button>
+          <button class="op" onclick="appendOp('-')">&minus;</button>
+
+          <button onclick="appendNum('4')">4</button>
+          <button onclick="appendNum('5')">5</button>
+          <button onclick="appendNum('6')">6</button>
+          <button class="op" onclick="appendOp('+')">+</button>
+
+          <button onclick="appendNum('1')">1</button>
+          <button onclick="appendNum('2')">2</button>
+          <button onclick="appendNum('3')">3</button>
+          <button onclick="appendDot()">.</button>
+
+          <button class="zero" onclick="appendNum('0')">0</button>
+          <button class="eq" onclick="calculate()">=</button>
+        </div>
+      </section>
+
+      <section class="info-section">
+        <h2>About This Free Online Calculator</h2>
+        <p>
+          This Simple Calculator is a lightweight web utility built by <strong>MRS Engineers BD</strong> to help students, engineers, and everyday users perform quick arithmetic calculations directly inside any mobile or desktop browser.
+        </p>
+        <ul>
+          <li><strong>Four Basic Operations:</strong> Instant Addition (+), Subtraction (-), Multiplication (&times;), and Division (&divide;).</li>
+          <li><strong>Zero Login &amp; 100% Private:</strong> All calculations run locally on your device without sending any data to external servers.</li>
+          <li><strong>Fast &amp; Responsive:</strong> Clean dark-mode interface designed for effortless touch and keyboard input.</li>
+        </ul>
+      </section>
+
+      <section class="info-section">
+        <h2>How to Use &amp; Frequently Asked Questions</h2>
+        <p><strong>How do I calculate numbers?</strong> Tap the digits and select an operator (+, -, &times;, &divide;), then press the equals (=) button to get the instant answer. Use <strong>C</strong> to clear everything or <strong>&#9003;</strong> to delete the last digit.</p>
+        <p><strong>Does this calculator work offline?</strong> Once the page loads in your browser, all math logic runs completely offline using client-side JavaScript.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Developed by <a href="https://mrs-engineersbd.blogspot.com/" target="_blank" rel="noopener">MRS Engineers BD</a></p>
+      <p style="margin-top:6px;">
+        <a href="https://mrs-engineersbd.blogspot.com/" target="_blank" rel="noopener">Official Website</a> |
+        <a href="https://youtube.com/@mrs-engineersbd" target="_blank" rel="noopener">YouTube</a> |
+        <a href="https://github.com/mdrajidul99" target="_blank" rel="noopener">GitHub</a>
+      </p>
+    </footer>
+
+    <script>
+      const displayEl = document.getElementById("display");
+      let current = "0";
+      let previous = "";
+      let operator = null;
+      let resetNext = false;
+
+      function updateScreen() {
+        if (operator && previous !== "" && !resetNext) {
+          displayEl.textContent = previous + " " + operator + " " + current;
+        } else if (operator && previous !== "" && resetNext) {
+          displayEl.textContent = previous + " " + operator;
+        } else {
+          displayEl.textContent = current;
+        }
+      }
+
+      function appendNum(num) {
+        if (current === "Error") current = "0";
+        if (resetNext) {
+          current = num;
+          resetNext = false;
+        } else {
+          current = current === "0" ? num : current + num;
+        }
+        updateScreen();
+      }
+
+      function appendDot() {
+        if (current === "Error") current = "0";
+        if (resetNext) {
+          current = "0.";
+          resetNext = false;
+        } else if (!current.includes(".")) {
+          current += ".";
+        }
+        updateScreen();
+      }
+
+      function appendOp(op) {
+        if (current === "Error") return;
+        if (operator && !resetNext) {
+          calculate();
+        }
+        previous = current;
+        operator = op;
+        resetNext = true;
+        updateScreen();
+      }
+
+      function clearDisplay() {
+        current = "0";
+        previous = "";
+        operator = null;
+        resetNext = false;
+        updateScreen();
+      }
+
+      function backspace() {
+        if (current === "Error" || resetNext) {
+          clearDisplay();
+          return;
+        }
+        current = current.length > 1 ? current.slice(0, -1) : "0";
+        updateScreen();
+      }
+
+      function calculate() {
+        if (!operator || previous === "" || current === "Error") return;
+        const a = parseFloat(previous);
+        const b = parseFloat(current);
+        let result;
+
+        if (operator === "+") result = a + b;
+        else if (operator === "-") result = a - b;
+        else if (operator === "*") result = a * b;
+        else if (operator === "/") result = b === 0 ? "Error" : a / b;
+
+        if (typeof result === "number") {
+          result = Math.round(result * 1e10) / 1e10;
+          current = String(result);
+        } else {
+          current = "Error";
+        }
+
+        previous = "";
+        operator = null;
+        resetNext = true;
+        updateScreen();
+      }
+    </script>
+  </body>
+</html>
